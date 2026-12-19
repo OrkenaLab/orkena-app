@@ -17,6 +17,7 @@ const STORAGE_KEY = "dsa200";
 export function PlanProvider({ children }) {
   const [ready, setReady] = useState(false);
   const [done, setDone] = useState({});
+  const [doneAt, setDoneAt] = useState({}); // id -> ISO date the learner ticked it (drives the streak)
   const [days, setDays] = useState(200);
   const [extra, setExtra] = useState({}); // per-topic override: true = add, false = drop
   const [playlist, setPlaylist] = useState(null); // null = built-in default playlist
@@ -32,6 +33,7 @@ export function PlanProvider({ children }) {
           const stale = !o.raw || /title not imported yet|import titles/.test(o.raw);
           if (!stale) {
             o.done && setDone(o.done);
+            o.doneAt && setDoneAt(o.doneAt);
             setRaw(o.raw);
             o.days && setDays(o.days);
             o.extra && setExtra(o.extra);
@@ -45,8 +47,8 @@ export function PlanProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (ready) store.set(STORAGE_KEY, JSON.stringify({ done, raw, start, days, playlist, extra }));
-  }, [ready, done, raw, start, days, playlist, extra]);
+    if (ready) store.set(STORAGE_KEY, JSON.stringify({ done, doneAt, raw, start, days, playlist, extra }));
+  }, [ready, done, doneAt, raw, start, days, playlist, extra]);
 
   const plan = useMemo(() => buildPlan(raw, days, extra), [raw, days, extra]);
   const { items, contentDays } = plan;
@@ -54,7 +56,10 @@ export function PlanProvider({ children }) {
   const startD = parseISO(start);
   const todayN = dayDiff(new Date(), startD) + 1;
   const isDone = (it) => !!done[it.id];
-  const toggle = (id) => { if (!done[id]) { celebrate(); track("day_completed", { done_count: doneCount + 1 }); } setDone((d) => ({ ...d, [id]: !d[id] })); };
+  const toggle = (id) => {
+    if (!done[id]) { celebrate(); track("day_completed", { done_count: doneCount + 1 }); setDoneAt((a) => ({ ...a, [id]: iso(new Date()) })); }
+    setDone((d) => ({ ...d, [id]: !d[id] }));
+  };
 
   const doneCount = items.filter(isDone).length;
   const pct = total ? Math.round((doneCount / total) * 100) : 0;
@@ -65,30 +70,39 @@ export function PlanProvider({ children }) {
   const expected = Math.max(0, Math.min(total, todayN - 1));
   const behind = expected - items.slice(0, expected).filter(isDone).length;
 
+  const dateOf = (n) => new Date(startD.getFullYear(), startD.getMonth(), startD.getDate() + n - 1);
+
+  // Streak = consecutive calendar days on which you ticked at least one day off, ending today.
+  // If you haven't ticked anything yet today, yesterday's streak is still alive until the day ends.
+  // Ticks made before dates were recorded fall back to the day they were scheduled for.
+  const studied = new Set();
+  items.forEach((it, i) => {
+    if (!isDone(it)) return;
+    const today = iso(new Date()), sched = iso(dateOf(i + 1));
+    studied.add(doneAt[it.id] || (sched < today ? sched : today)); // undated tick: its scheduled day, or today if that is still ahead
+  });
   let streak = 0;
-  for (let n = Math.min(todayN, total); n >= 1; n--) {
-    if (isDone(items[n - 1])) streak++;
-    else if (n === todayN) continue;
-    else break;
-  }
+  const cursor = new Date();
+  if (!studied.has(iso(cursor))) cursor.setDate(cursor.getDate() - 1);
+  while (studied.has(iso(cursor))) { streak++; cursor.setDate(cursor.getDate() - 1); }
 
   const cur = todayN >= 1 && todayN <= total ? items[todayN - 1] : null;
   const next = items.find((i) => !isDone(i));
   const lastDate = new Date(startD.getFullYear(), startD.getMonth(), startD.getDate() + total - 1);
-  const dateOf = (n) => new Date(startD.getFullYear(), startD.getMonth(), startD.getDate() + n - 1);
   const monthsFromStart = (d) => (d.getFullYear() - startD.getFullYear()) * 12 + d.getMonth() - startD.getMonth();
   const minSel = todayN > 1 ? Math.min(todayN, total) : 1; // past days cannot be selected
 
-  const snapshot = { done, raw, start, days, playlist, extra };
+  const snapshot = { done, doneAt, raw, start, days, playlist, extra };
   const restore = (o) => {
     o.done && setDone(o.done);
+    setDoneAt(o.doneAt || {});
     o.days && setDays(o.days);
     setPlaylist(o.playlist || null);
     setExtra(o.extra || {});
     if (o.raw) setRaw(o.raw);
     o.start && setStart(o.start);
   };
-  const switchPlaylist = (rawText, meta) => { track("playlist_used", { source: meta ? "youtube" : "default" }); setDone({}); setExtra({}); setRaw(rawText); setPlaylist(meta); };
+  const switchPlaylist = (rawText, meta) => { track("playlist_used", { source: meta ? "youtube" : "default" }); setDone({}); setDoneAt({}); setExtra({}); setRaw(rawText); setPlaylist(meta); };
   const hasProgress = Object.values(done).some(Boolean);
 
   const value = {

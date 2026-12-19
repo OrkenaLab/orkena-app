@@ -43,7 +43,7 @@ export const TOUR_STEPS = [
   {
     route: "/dashboard", target: '[data-tour="stats"]',
     title: "Stay honest with yourself",
-    content: "Your streak and whether you're ahead or behind the calendar. Consistency matters more than speed, and these keep you accountable.",
+    content: "Your streak counts the days in a row you ticked something off, and the other tile shows whether you're ahead or behind the calendar. Consistency matters more than speed, and these keep you accountable.",
   },
   {
     route: "/dashboard", target: '[data-tour="glance"]',
