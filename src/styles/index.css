@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Design tokens. Use them as utilities: bg-card, text-mut, border-line, text-acc, font-display ... */
+@theme {
+  --color-bg: #14100c;
+  --color-side: #110d09;
+  --color-card: #1c1511;
+  --color-card2: #241b15;
+  --color-field: #120d09;
+  --color-hover: #2e231b;
+  --color-track: #2c2119;
+  --color-ink: #f5ede3;
+  --color-mut: #a8998a;
+  --color-line: #33271e;
+  --color-acc: #ff8a1f;
+  --color-soft: #2a1b10;   /* tinted orange surface */
+  --color-edge: #5a3a1c;   /* tinted orange border */
+  --color-deep: #a35a1a;
+  --color-video: #ff8a1f;
+  --color-gap: #f2c14e;
+  --color-rev: #4fd1c5;
+  --color-ok: #6fdc94;
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Sora, Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --animate-pop: pop 0.35s ease-out;
+  --animate-dpin: dpin 0.16s ease-out;
+  @keyframes pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  @keyframes dpin { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+}
+
+@custom-variant mobile (@media (max-width: 820px));
+@custom-variant tablet (@media (max-width: 1000px));
+
+@layer base {
+  html { color-scheme: dark; line-height: normal; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
+  button { cursor: pointer; font-family: inherit; }
+  button:disabled { cursor: default; }
+}
