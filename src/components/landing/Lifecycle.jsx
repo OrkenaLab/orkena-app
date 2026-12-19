@@ -63,7 +63,7 @@ export default function Lifecycle({ steps }) {
               <div>
                 <span className="text-xs font-bold tracking-[.08em] text-acc/70">STEP {String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-[17px] font-semibold">{s.title}</h3>
-                <p className="mt-0.5 text-[14.5px] leading-normal text-mut">{s.text}</p>
+                <p className="mt-0.5 text-[14.5px] mobile:text-sm leading-normal text-mut">{s.text}</p>
               </div>
             </li>
           );

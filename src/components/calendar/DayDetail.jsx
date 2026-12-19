@@ -14,7 +14,7 @@ export default function DayDetail({ sel, onSelect }) {
   return (
     <Panel data-tour="detail" className="sticky top-5 tablet:static">
       <div className={eyebrow}>Day {sel} · {dateOf(sel).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short", year: "numeric" })}</div>
-      <h2 className="mb-3 text-[21px] leading-tight font-bold tracking-[-.02em]">{it.title}</h2>
+      <h2 className="mb-3 text-[21px] mobile:text-[18px] leading-tight font-bold tracking-[-.02em]">{it.title}</h2>
       <div className="mb-[18px] flex flex-wrap items-center gap-2.5"><Kind it={it} /></div>
       <p className={muted}>{it.sub}</p>
       <VideoList it={it} />

@@ -7,4 +7,4 @@ export const KIND = {
 
 // Shared text styles.
 export const eyebrow = "mb-2.5 text-xs font-bold tracking-[.09em] text-acc uppercase";
-export const muted = "mb-3.5 text-sm leading-normal text-mut";
+export const muted = "mb-3.5 text-sm mobile:text-[13.5px] leading-normal text-mut";

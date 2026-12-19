@@ -18,7 +18,7 @@ export default function TodayCard() {
             <div className={eyebrow}>
               {cur ? `Day ${todayN} of ${total} · Today` : todayN < 1 ? `Starts in ${1 - todayN} day${todayN === 0 ? "" : "s"} · First up` : "Up next"}
             </div>
-            <h2 className="mb-3 text-[26px] leading-tight font-bold tracking-[-.02em]">{hero.title}</h2>
+            <h2 className="mb-3 text-[26px] mobile:text-[21px] leading-tight font-bold tracking-[-.02em]">{hero.title}</h2>
             <div className="mb-[18px] flex flex-wrap items-center gap-2.5 text-sm text-mut"><Kind it={hero} /><span>{hero.sub}</span></div>
             <VideoList it={hero} />
             <div className="flex flex-wrap items-center gap-2.5">

@@ -5,7 +5,7 @@ function Tile({ icon: Icon, value, label }) {
   return (
     <div className="grid gap-0.5 rounded-[14px] border border-line bg-card p-4">
       <Icon size={18} className="mb-2 text-acc" />
-      <b className="text-[26px] leading-[1.1] tracking-[-.02em]">{value}</b>
+      <b className="text-[26px] mobile:text-[22px] leading-[1.1] tracking-[-.02em]">{value}</b>
       <span className="text-[13px] text-mut">{label}</span>
     </div>
   );

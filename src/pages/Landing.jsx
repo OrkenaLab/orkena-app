@@ -33,8 +33,8 @@ const SPAN = { 2: "col-span-2", 3: "col-span-3", 4: "col-span-4" };
 function Card({ span = 2, className, children }) {
   return <div className={cn("rounded-2xl border border-line bg-card p-[22px] transition-colors hover:border-[#6b4524] mobile:col-span-6", SPAN[span], className)}>{children}</div>;
 }
-const H3 = ({ children, spacing = "mt-4 mb-1.5" }) => <h3 className={cn("text-[17px] font-semibold", spacing)}>{children}</h3>;
-const P = ({ children }) => <p className="text-[14.5px] leading-[1.55] text-mut">{children}</p>;
+const H3 = ({ children, spacing = "mt-4 mb-1.5" }) => <h3 className={cn("text-[17px] font-semibold mobile:text-base", spacing)}>{children}</h3>;
+const P = ({ children }) => <p className="text-[14.5px] mobile:text-sm leading-[1.55] text-mut">{children}</p>;
 
 const MOCK_TOPICS = [
   ["Sliding Window", "in", false],
@@ -134,7 +134,7 @@ export default function Landing() {
           </Card>
           <Card className="flex flex-col">
             <Ico I={Flame} />
-            <div className="mt-[18px] text-[64px] leading-none font-extrabold tracking-[-.04em]">12<small className="ml-2 text-sm font-medium tracking-normal text-mut">day streak</small></div>
+            <div className="mt-[18px] text-[64px] mobile:text-5xl leading-none font-extrabold tracking-[-.04em]">12<small className="ml-2 text-sm font-medium tracking-normal text-mut">day streak</small></div>
             <H3 spacing="mt-3 mb-1.5">Streaks and pace</H3>
             <P>See if you're ahead of or behind the calendar.</P>
           </Card>

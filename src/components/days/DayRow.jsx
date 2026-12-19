@@ -14,7 +14,7 @@ export default function DayRow({ it, n }) {
       <Tick on={done} onClick={() => toggle(it.id)} label={`Day ${n} complete`} />
       <span className="min-w-[30px] text-xs font-bold text-mut tabular-nums">{n}</span>
       <div className="min-w-0 flex-1">
-        <div className={cn("text-[14.5px] font-semibold", done && "text-mut line-through decoration-[#5a4636]")}>{it.title}</div>
+        <div className={cn("text-[14.5px] mobile:text-sm font-semibold", done && "text-mut line-through decoration-[#5a4636]")}>{it.title}</div>
         <div className="mt-0.5 text-[12.5px] text-mut">{dateOf(n).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })} · {it.sub}</div>
       </div>
       <Kind it={it} className="mobile:hidden" />
