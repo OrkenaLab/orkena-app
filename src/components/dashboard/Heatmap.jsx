@@ -9,9 +9,9 @@ export default function Heatmap({ onPick }) {
   const { items, total, isDone, todayN } = usePlan();
   return (
     <Panel data-tour="glance">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mobile:flex-col mobile:items-start">
         <PanelTitle>All {total} days at a glance</PanelTitle>
-        <div className="flex gap-3.5 text-[12.5px] text-mut">
+        <div className="flex gap-3.5 text-[12.5px] whitespace-nowrap text-mut mobile:-mt-1.5">
           <span className="flex items-center gap-1.5"><i className={cn(sq, off, "w-[11px]")} />To do</span>
           <span className="flex items-center gap-1.5"><i className={cn(sq, "w-[11px] bg-acc")} />Done</span>
           <span className="flex items-center gap-1.5"><i className={cn(sq, off, "w-[11px] outline-2 outline-ink")} />Today</span>
