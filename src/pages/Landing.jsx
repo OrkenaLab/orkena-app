@@ -150,7 +150,7 @@ export default function Landing() {
           </Card>
           <Card span={4} className="flex items-center gap-[18px]">
             <Ico I={Lock} />
-            <div><H3 spacing="mb-1">Private by design</H3><P>No account. Your progress and playlists stay in your browser, and you can export a backup any time.</P></div>
+            <div><H3 spacing="mb-1">Private by design</H3><P>No account. Your progress and playlists stay in your browser, and you can export a backup any time. We only count anonymous page views.</P></div>
           </Card>
         </div>
       </section>

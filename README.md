@@ -78,3 +78,8 @@ Free quota is 10,000 units/day per project (resets at midnight Pacific). One pla
 - **Rate limit:** 10 requests/minute per IP (in-memory, so it is best effort per serverless instance).
 - **Caching:** results are cached in the server instance, on Vercel's CDN (`s-maxage` 6h, shared by all users) and in each user's browser for 3 days.
 - Hosts without serverless functions (GitHub Pages) can't run the proxy.
+
+## Analytics (optional)
+
+Set `VITE_GA_ID` (a GA4 measurement ID like `G-XXXXXXXXXX`) in `.env.local` or in Vercel's environment variables and redeploy. Without it, nothing is loaded.
+Tracked: page views and a few anonymous events (`playlist_loaded`, `playlist_error`, `playlist_used`, `day_completed`, `tour_started`, `tour_ended`). No playlist links or titles, no user ids, Google signals and ad personalisation are off, and Do Not Track is respected.

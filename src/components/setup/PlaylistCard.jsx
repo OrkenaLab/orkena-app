@@ -8,6 +8,7 @@ import Segmented from "@/components/ui/Segmented";
 import { muted } from "@/lib/kinds";
 import { usePlan } from "@/context/PlanContext";
 import { DAY_OPTIONS, DEFAULT_RAW } from "@/lib/data";
+import { track } from "@/lib/analytics";
 import { parsePlaylistId, loadPlaylist, toRaw, describeError } from "@/lib/playlist";
 
 export default function PlaylistCard() {
@@ -23,8 +24,8 @@ export default function PlaylistCard() {
     setErr(""); setPending(null);
     if (!id) { setErr(describeError({ code: "invalid_playlist" })); return; }
     setBusy(true);
-    try { setPending(await loadPlaylist(id, { force })); }
-    catch (e) { setErr(describeError(e)); }
+    try { const pl = await loadPlaylist(id, { force }); setPending(pl); track("playlist_loaded", { videos: pl.videos.length }); }
+    catch (e) { setErr(describeError(e)); track("playlist_error", { code: (e && e.code) || "unknown" }); }
     setBusy(false);
   };
   const confirmReset = () => !hasProgress || window.confirm("Switching playlists clears your current checkmarks because the days change. Continue?");

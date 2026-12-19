@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Joyride, { ACTIONS, EVENTS, STATUS } from "react-joyride";
 import { TOUR_STEPS } from "./steps";
+import { track } from "@/lib/analytics";
 
 const STEPS = TOUR_STEPS.map((s) => ({ ...s, disableBeacon: true }));
 export const TOUR_KEY = "dsa200_toured";
@@ -44,9 +45,10 @@ export default function AppTour({ run, onClose }) {
     setIndex(i);
   };
 
-  useEffect(() => { if (run) goTo(0); return () => clearTimeout(timer.current); }, [run]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (run) { goTo(0); track("tour_started"); } return () => clearTimeout(timer.current); }, [run]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const finish = () => {
+    track("tour_ended", { at_step: index + 1, total: TOUR_STEPS.length });
     try { localStorage.setItem(TOUR_KEY, "1"); } catch (e) {}
     setIndex(0);
     onClose();

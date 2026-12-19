@@ -6,11 +6,12 @@ import Dashboard from "@/pages/Dashboard";
 import Calendar from "@/pages/Calendar";
 import AllDays from "@/pages/AllDays";
 import Setup from "@/pages/Setup";
+import { trackPage } from "@/lib/analytics";
 import "@/styles/index.css";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); trackPage(pathname); }, [pathname]);
   return null;
 }
 

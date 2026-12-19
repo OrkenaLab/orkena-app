@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { DEFAULT_RAW } from "@/lib/data";
 import { buildPlan } from "@/lib/plan";
+import { track } from "@/lib/analytics";
 import { celebrate } from "@/lib/celebrate";
 import { store, iso, parseISO, dayDiff } from "@/lib/utils";
 
@@ -53,7 +54,7 @@ export function PlanProvider({ children }) {
   const startD = parseISO(start);
   const todayN = dayDiff(new Date(), startD) + 1;
   const isDone = (it) => !!done[it.id];
-  const toggle = (id) => { if (!done[id]) celebrate(); setDone((d) => ({ ...d, [id]: !d[id] })); };
+  const toggle = (id) => { if (!done[id]) { celebrate(); track("day_completed", { done_count: doneCount + 1 }); } setDone((d) => ({ ...d, [id]: !d[id] })); };
 
   const doneCount = items.filter(isDone).length;
   const pct = total ? Math.round((doneCount / total) * 100) : 0;
@@ -87,7 +88,7 @@ export function PlanProvider({ children }) {
     if (o.raw) setRaw(o.raw);
     o.start && setStart(o.start);
   };
-  const switchPlaylist = (rawText, meta) => { setDone({}); setExtra({}); setRaw(rawText); setPlaylist(meta); };
+  const switchPlaylist = (rawText, meta) => { track("playlist_used", { source: meta ? "youtube" : "default" }); setDone({}); setExtra({}); setRaw(rawText); setPlaylist(meta); };
   const hasProgress = Object.values(done).some(Boolean);
 
   const value = {
