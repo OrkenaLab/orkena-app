@@ -15,6 +15,8 @@ export default function DatePicker({ value, onChange }) {
     if (!open) return;
     const down = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
     const key = (e) => { if (e.key === "Escape") setOpen(false); };
+    // Bring the whole popup on screen (clear of the phone tab bar) when it opens.
+    ref.current?.querySelector("[role=dialog]")?.scrollIntoView({ block: "nearest", behavior: "auto" });
     document.addEventListener("mousedown", down);
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
@@ -45,7 +47,7 @@ export default function DatePicker({ value, onChange }) {
 
       {open && (
         <div role="dialog" aria-label="Choose start date"
-          className="absolute top-[calc(100%+10px)] left-0 z-60 w-[372px] max-w-[calc(100vw-32px)] animate-dpin rounded-[20px] border border-white/15 bg-linear-to-br from-acc/20 via-[rgba(48,34,25,.62)_45%] to-[rgba(28,21,17,.7)] p-5 shadow-[0_24px_70px_rgba(0,0,0,.6),inset_0_1px_0_rgba(255,255,255,.14)] backdrop-blur-xl backdrop-saturate-[170%]">
+          className="absolute top-[calc(100%+10px)] left-0 z-60 w-[372px] max-w-[calc(100vw-32px)] animate-dpin scroll-mb-24 rounded-[20px] mobile:w-full mobile:max-w-[420px] border border-white/15 bg-linear-to-br from-acc/20 via-[rgba(48,34,25,.62)_45%] to-[rgba(28,21,17,.7)] p-5 mobile:p-3.5 shadow-[0_24px_70px_rgba(0,0,0,.6),inset_0_1px_0_rgba(255,255,255,.14)] backdrop-blur-xl backdrop-saturate-[170%]">
           <div className="mb-4 flex items-center justify-between">
             <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className={cn("grid size-[38px] place-items-center rounded-[10px]", glassBtn)}><ChevronLeft size={18} /></button>
             <b className="text-[17px] tracking-[-.01em]">{view.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</b>
