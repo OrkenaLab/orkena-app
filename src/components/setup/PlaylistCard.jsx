@@ -78,8 +78,8 @@ export default function PlaylistCard() {
       {playlist && <button className="mt-3 border-0 bg-transparent p-0 text-[13px] text-mut underline hover:text-acc" onClick={useDefault}>Go back to the default CodeHelp playlist</button>}
 
       <h4 className="mt-[22px] mb-2.5 text-sm font-semibold">Finish it in</h4>
-      <div data-tour="pace" className="inline-block mobile:block">
-        <Segmented size="lg" options={DAY_OPTIONS.map((d) => [d, `${d} days`])} value={days} onChange={setDays} />
+      <div data-tour="pace" className="inline-block mobile:block small:block">
+        <Segmented size="lg" selectOnPhone label="Days to finish in" options={DAY_OPTIONS.map((d) => [d, `${d} days`])} value={days} onChange={setDays} />
       </div>
       <p className="mt-3 text-[13px] leading-normal text-mut">
         {plan.contentDays} study days + {Math.max(0, days - plan.contentDays)} revision days.{" "}

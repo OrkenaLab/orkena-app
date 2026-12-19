@@ -32,6 +32,7 @@
 }
 
 @custom-variant mobile (@media (max-width: 820px));
+@custom-variant small (@media (max-width: 560px)); /* phones in portrait */
 @custom-variant tablet (@media (max-width: 1000px));
 @custom-variant rail (@media (min-width: 821px) and (max-width: 1000px)); /* tablet: icon-only sidebar */
 
