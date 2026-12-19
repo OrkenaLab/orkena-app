@@ -87,7 +87,7 @@ export default function Landing() {
           <div className="mt-[18px] mb-2 text-xs font-bold tracking-[.08em] text-mut uppercase">Finish it in</div>
           <div className="flex gap-1.5 rounded-xl border border-line bg-field p-1">
             {DAY_OPTIONS.map((d) => (
-              <span key={d} className={cn("flex-1 rounded-lg px-1 py-[9px] text-center text-sm font-semibold", d === 150 ? "bg-soft text-acc shadow-[inset_0_0_0_1px_var(--color-edge)]" : "text-mut")}>{d} days</span>
+              <span key={d} className={cn("flex-1 rounded-lg px-1 py-[9px] text-center text-sm font-semibold whitespace-nowrap mobile:text-[13px]", d === 150 ? "bg-soft text-acc shadow-[inset_0_0_0_1px_var(--color-edge)]" : "text-mut")}>{d}<span className="mobile:hidden"> days</span><span className="hidden mobile:inline">d</span></span>
             ))}
           </div>
           <div className="mt-[18px] flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-edge bg-linear-to-br from-acc/14 to-white/2 p-3.5">
@@ -100,7 +100,7 @@ export default function Landing() {
       <section className={cn(wrap, "grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3 py-6")}>
         {STATS.map(([n, l]) => (
           <div key={l} className="rounded-xl border border-line bg-card px-2.5 py-[22px] text-center">
-            <b className="block text-[38px] tracking-[-.02em] text-acc">{n}</b><span className="text-sm text-mut">{l}</span>
+            <b className="block text-[38px] tracking-[-.02em] whitespace-nowrap text-acc mobile:text-[32px]">{n}</b><span className="text-sm text-mut">{l}</span>
           </div>
         ))}
       </section>

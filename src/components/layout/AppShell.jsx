@@ -27,12 +27,12 @@ export default function AppShell() {
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="grid min-h-screen grid-cols-[236px_1fr] mobile:grid-cols-1">
+    <div className="grid min-h-screen grid-cols-[236px_minmax(0,1fr)] rail:grid-cols-[72px_minmax(0,1fr)] mobile:grid-cols-1">
       <Sidebar onTour={() => setTour(true)} />
-      <main className="w-full max-w-[1120px] px-8 pt-7 pb-[60px] mobile:px-4 mobile:pt-5 mobile:pb-12">
+      <main className="w-full max-w-[1120px] px-8 pt-7 pb-[60px] tablet:px-6 mobile:px-4 mobile:pt-5 mobile:pb-28">
         <header className="mb-[22px] flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-[28px] font-bold tracking-[-.02em]">{TITLES[pathname] || "Orkena"}</h1>
+            <h1 className="text-[28px] font-bold mobile:text-2xl tracking-[-.02em]">{TITLES[pathname] || "Orkena"}</h1>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-mut">{fmt(startD)} <ArrowRight size={13} /> {fmt(lastDate)} · {total} days</p>
           </div>
           {todayN >= 1 && todayN <= total && <span className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-soft px-3 py-1.5 text-[13px] font-semibold text-acc"><CalendarCheck size={14} />Day {todayN} today</span>}
