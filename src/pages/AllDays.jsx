@@ -22,10 +22,10 @@ export default function AllDays() {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5" data-tour="filters">
-        <Segmented options={FILTERS} value={filter} onChange={setFilter} />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 mobile:flex-col mobile:items-stretch mobile:gap-3" data-tour="filters">
+        <Segmented roomy options={FILTERS} value={filter} onChange={setFilter} />
         {inPlan && (
-          <Button onClick={() => { setFilter("all"); setTimeout(() => document.getElementById(`day-${todayN}`)?.scrollIntoView({ block: "center", behavior: "smooth" }), 60); }}>
+          <Button className="mobile:w-full mobile:justify-center" onClick={() => { setFilter("all"); setTimeout(() => document.getElementById(`day-${todayN}`)?.scrollIntoView({ block: "center", behavior: "smooth" }), 60); }}>
             <Crosshair size={16} />Jump to today
           </Button>
         )}
