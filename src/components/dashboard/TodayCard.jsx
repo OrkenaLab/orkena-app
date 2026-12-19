@@ -32,7 +32,7 @@ export default function TodayCard() {
           <div className="grid gap-1.5 text-acc"><PartyPopper size={36} /><h2 className="text-[26px] font-bold text-ink">All {total} days complete.</h2><p className="text-mut">That is the whole roadmap. Nicely done.</p></div>
         )}
       </div>
-      <div className="grid justify-items-center gap-2 text-[13px] text-mut mobile:justify-items-start"><Ring pct={pct} /><span>{doneCount} of {total} days</span></div>
+      <div className="grid justify-items-center gap-2 text-[13px] text-mut"><Ring pct={pct} /><span>{doneCount} of {total} days</span></div>
     </section>
   );
 }
